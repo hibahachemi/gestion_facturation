@@ -2,54 +2,74 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
 use App\Models\Utilisateur;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Auth;
 
 class AuthController extends Controller
 {
+    /**
+     * REGISTER
+     */
+    public function register(Request $request)
+    {
+        // VALIDATION
+        $request->validate([
+            'email' => 'required|email|unique:utilisateurs,email',
+            'password' => 'required|min:6',
+            'role' => 'required|in:touriste,guide,admin',
+        ]);
 
-public function register(Request $request)
-{
+        // CREATE USER
+        $user = Utilisateur::create([
+            'email' => $request->email,
+            'password' => Hash::make($request->password),
+            'role' => $request->role,
+        ]);
 
-$request->validate([
-'email' => 'required|email|unique:utilisateurs',
-'password' => 'required|min:6'
-]);
+        return response()->json([
+            'message' => 'Compte créé avec succès',
+            'user' => $user
+        ], 201);
+    }
 
-$user = Utilisateur::create([
-'email' => $request->email,
-'password' => Hash::make($request->password)
-]);
+    /**
+     * LOGIN
+     */
+    public function login(Request $request)
+    {
+        $request->validate([
+            'email' => 'required|email',
+            'password' => 'required',
+        ]);
 
-return response()->json([
-'message' => 'User created',
-'user' => $user
-]);
+        // CHECK USER
+        if (!Auth::attempt($request->only('email', 'password'))) {
+            return response()->json([
+                'message' => 'Email ou mot de passe incorrect'
+            ], 401);
+        }
 
-}
+        $user = Auth::user();
 
-public function login(Request $request)
-{
+        return response()->json([
+            'message' => 'Connexion réussie',
+            'user' => $user,
+            'role' => $user->role,
+            // token optionnel si tu utilises Sanctum
+        ]);
+    }
 
-$request->validate([
-'email'=>'required|email',
-'password'=>'required'
-]);
+    /**
+     * LOGOUT
+     */
+    public function logout()
+    {
+        Auth::logout();
 
-$user = Utilisateur::where('email',$request->email)->first();
-
-if(!$user || !Hash::check($request->password,$user->password)){
-return response()->json([
-'message'=>'Invalid credentials'
-],401);
-}
-
-return response()->json([
-'message'=>'Login success',
-'user'=>$user
-]);
-
-}
-
+        return response()->json([
+            'message' => 'Déconnexion réussie'
+        ]);
+    }
 }

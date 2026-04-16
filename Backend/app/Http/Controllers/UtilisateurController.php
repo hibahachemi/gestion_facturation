@@ -2,56 +2,36 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
 use App\Models\Utilisateur;
-use Illuminate\Support\Facades\Hash;
+use Illuminate\Http\Request;
 
-class AuthController extends Controller
+class UtilisateurController extends Controller
 {
+    public function index()
+    {
+        return Utilisateur::all();
+    }
 
-public function register(Request $request)
-{
+    public function store(Request $request)
+    {
+        return Utilisateur::create($request->all());
+    }
 
-$request->validate([
-'email' => 'required|email|unique:utilisateurs',
-'password' => 'required|min:6'
-]);
+    public function show($id)
+    {
+        return Utilisateur::findOrFail($id);
+    }
 
-$user = Utilisateur::create([
-'email' => $request->email,
-'password' => Hash::make($request->password)
-]);
+    public function update(Request $request, $id)
+    {
+        $user = Utilisateur::findOrFail($id);
+        $user->update($request->all());
+        return $user;
+    }
 
-return response()->json([
-'message' => 'Utilisateur créé',
-'user' => $user
-]);
-
-}
-
-public function login(Request $request)
-{
-
-$request->validate([
-'email' => 'required|email',
-'password' => 'required'
-]);
-
-$user = Utilisateur::where('email',$request->email)->first();
-
-if(!$user || !Hash::check($request->password,$user->password)){
-
-return response()->json([
-'message'=>'Email ou mot de passe incorrect'
-],401);
-
-}
-
-return response()->json([
-'message'=>'Connexion réussie',
-'user'=>$user
-]);
-
-}
-
+    public function destroy($id)
+    {
+        Utilisateur::destroy($id);
+        return response()->json(['message' => 'Utilisateur supprimé']);
+    }
 }

@@ -1,0 +1,55 @@
+.logout-page {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #ff758c, #ff7eb3);
+}
+
+/* BOX */
+.logout-box {
+  background: white;
+  padding: 40px 60px;
+  border-radius: 16px;
+  text-align: center;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+
+  animation: fadeIn 0.5s ease;
+}
+
+.logout-box h2 {
+  margin-bottom: 15px;
+  color: #333;
+}
+
+.logout-box p {
+  color: #777;
+}
+
+/* LOADER */
+.loader {
+  margin: 20px auto;
+  border: 4px solid #eee;
+  border-top: 4px solid #ff758c;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  animation: spin 1s linear infinite;
+}
+
+/* ANIMATION */
+@keyframes spin {
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+  }
+}

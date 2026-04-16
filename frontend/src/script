@@ -1,0 +1,148 @@
+ {/* Cards */}
+             <section className="images">
+                <section class="villes-section">
+    <h2 data-aos="fade-up">🌆 Nos destinations marocaines</h2>
+  
+    <div class="villes-grid">
+      // Ville 1 
+      <div class="ville-card" data-aos="zoom-in">
+        <img src="fen.jpg" alt="Marrakech"/>
+        <h3>fen  marrakech hotel </h3>
+        <div class="interaction">
+          <span class="like-btn"><i class="fas fa-heart"></i></span>
+          <span class="like-count">123</span> // Nombre de j’aimes 
+        
+          <span class="tourist-count">
+            <i class="fas fa-user"></i> 2,450 anciens touristes
+          </span>
+        </div>
+       
+       
+        
+      </div>
+      </div>
+      </section>
+
+
+
+                <div className="card">
+                    <img src="/assets/images/fes1.jpg" alt="" />
+                    <h3>Médina de Fès</h3>
+                    <p className="subtitle">Un voyage dans le temps au cœur de l’histoire</p>
+                </div>
+
+                <div className="card">
+                    <img src="/assets/images/fes2.jpg" alt="" />
+                    <h3>Bab Boujloud</h3>
+                    <p className="subtitle">La célèbre porte bleue de la ville</p>
+                </div>
+
+                <div className="card">
+                    <img src="/assets/images/fes3.jpg" alt="" />
+                    <h3>Tanneries</h3>
+                    <p className="subtitle">Artisanat traditionnel unique</p>
+                </div>
+
+                <div className="card">
+                    <img src="/assets/images/fes4.jpg" alt="" />
+                    <h3>Université Al Quaraouiyine</h3>
+                    <p className="subtitle">La plus ancienne université du monde</p>
+                </div>
+
+                <div className="card">
+                    <img src="/assets/images/fes5.jpg" alt="" />
+                    <h3>Jardin Jnan Sbil</h3>
+                    <p className="subtitle">Un espace vert calme et magnifique</p>
+                </div>
+
+                <div className="card">
+                    <img src="/assets/images/fes6.jpg" alt="" />
+                    <h3>Palais Royal</h3>
+                    <p className="subtitle">Architecture majestueuse et portes dorées</p>
+                </div>
+            </section>
+
+
+// ________________________________________________________________________________________________
+
+            /* CARDS */
+.images {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  padding: 40px 10%;
+  gap: 25px;
+}
+
+.card {
+  background: white;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+  transition: 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-10px);
+}
+
+.card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+
+.card h3 {
+  padding: 10px;
+}
+
+.subtitle {
+  font-style: italic;
+  color: gray;
+  padding: 0 10px 15px;
+}
+
+
+
+ .villes-grid {
+display: flex;
+justify-content: center;
+flex-wrap: wrap;
+gap: 25px;
+padding-top: 30px;
+}
+
+.ville-card {
+width: 270px;
+background: white;
+border-radius: 15px;
+box-shadow: 0 0 12px rgba(0,0,0,0.1);
+overflow: hidden;
+transition: transform 0.3s;
+}
+
+
+
+.ville-card:hover {
+    transform: scale(1.05);
+  }
+  
+  .ville-card img {
+    width: 200%;
+    height: 150px;
+    object-fit: cover;
+  }
+  
+  .ville-card h3 {
+    margin: 10px 0;
+  }
+  
+  .ville-card button {
+    background-color: #009688;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    padding: 8px 12px;
+    margin-bottom: 15px;
+    cursor: pointer;
+  }
+  

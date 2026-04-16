@@ -4,6 +4,6 @@ use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
     return response()->json([
-        "message" => "Bienvenue dans l'API FacturePro"
+        "message" => "Bienvenue dans l'API Guide-Fes"
     ]);
 });

@@ -1,0 +1,86 @@
+/* BACKGROUND */
+.auth-container {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  background: linear-gradient(135deg, #fdf6ec, #f4c542);
+}
+
+/* FORM */
+.auth-form {
+  width: 380px;
+  background: white;
+
+  padding: 40px;
+  border-radius: 16px;
+
+  box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+
+  display: flex;
+  flex-direction: column;
+}
+
+/* TITLE */
+.auth-form h2 {
+  text-align: center;
+  margin-bottom: 25px;
+  color: #5c3d2e;
+}
+
+/* INPUT */
+.auth-form input,
+.auth-form select {
+  padding: 12px;
+  margin-bottom: 15px;
+
+  border: 1px solid #ddd;
+  border-radius: 8px;
+
+  outline: none;
+  transition: 0.3s;
+}
+
+/* FOCUS */
+.auth-form input:focus,
+.auth-form select:focus {
+  border-color: #f4c542;
+  box-shadow: 0 0 6px rgba(244,197,66,0.4);
+}
+
+/* BUTTON */
+.auth-form button {
+  padding: 12px;
+  margin-top: 10px;
+
+  border: none;
+  border-radius: 8px;
+
+  background: linear-gradient(to right, #a67c52, #5c3d2e);
+  color: white;
+
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+/* HOVER */
+.auth-form button:hover {
+  transform: translateY(-2px);
+  background: linear-gradient(to right, #5c3d2e, #3e2723);
+}
+
+/* LINK */
+.auth-form a {
+  color: #a67c52;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+/* ERROR */
+.error {
+  color: red;
+  font-size: 12px;
+  margin-bottom: 10px;
+}

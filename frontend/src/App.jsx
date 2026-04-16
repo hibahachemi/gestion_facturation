@@ -1,56 +1,37 @@
+import React from 'react';
+import './App.css'
+import AccueilPublic from "./AccueilPublic"
+//import ListeGuide from "./ListeGuide.jsx";
+import Login from "./Login"
+//import ProfilGuide from "./ProfilGuide.jsx";
+import Register from "./Register"
+import Logout from "./Logout"
+//import Reservation from "./Reservation.jsx";
+import TouristePage from "./TouristePage";
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom"
 
-import AccueilPublic from "./pages/AccueilPublic"
-import Login from "./pages/Login"
-import Register from "./pages/Register"
+function App() {
+  
 
-import DashboardLayout from "./components/DashboardLayout"
+  return (
+   <Router>
+      <Routes>
 
-import Dashboard from "./pages/Dashboard"
-import Clients from "./pages/Clients"
-import Produits from "./pages/Produits"
-import Factures from "./pages/Factures"
-import CreateFacture from "./pages/CreerFacture"
+        <Route path="/" element={<AccueilPublic />} />
+        <Route path="/login" element={<Login />} />
+        <Route path="/register" element={<Register />} />
+        <Route path="/logout" element={<Logout />} />
+     
 
-function App(){
-
-return(
-
-<Router>
-
-<Routes>
-
-{/* Public pages */}
-
-<Route path="/" element={<AccueilPublic />} />
-
-<Route path="/login" element={<Login />} />
-
-<Route path="/register" element={<Register />} />
-
-
-{/* Dashboard layout with sidebar */}
-
-<Route path="/" element={<DashboardLayout />}>
-
-<Route path="dashboard" element={<Dashboard />} />
-
-<Route path="clients" element={<Clients />} />
-
-<Route path="produits" element={<Produits />} />
-
-<Route path="factures" element={<Factures />} />
-
-<Route path="create-facture" element={<CreateFacture />} />
-
-</Route>
-
-</Routes>
-
-</Router>
-
-)
-
+        <Route path="/touriste" element={<TouristePage />} />
+      </Routes>
+    </Router>
+        
+        
+         
+    
+ 
+  )
 }
 
 export default App
